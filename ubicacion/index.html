@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Send your location - Dawzs DZ Towing</title>
+<style>
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1115;color:#fff;text-align:center}
+main{max-width:460px;margin:0 auto;padding:32px 20px}
+h1{font-size:24px;margin:8px 0 6px}
+p{color:#c9ced6;font-size:17px;line-height:1.45}
+button,a.btn{display:block;width:100%;box-sizing:border-box;border:0;border-radius:16px;padding:22px;font-size:22px;font-weight:700;margin:18px 0;text-decoration:none;cursor:pointer}
+#go{background:#f5b400;color:#111}
+#send{background:#22c55e;color:#fff;display:none}
+a.call{background:#2a2f3a;color:#fff;font-size:18px;padding:16px}
+#msg{min-height:24px;font-size:16px}
+.small{font-size:13px;color:#8a909a}
+</style>
+</head>
+<body>
+<main>
+<div style="font-size:48px">&#128205;</div>
+<h1 data-i="t">Send us your location</h1>
+<p data-i="d">Tap the button. Your phone will ask for permission. Then just press send.</p>
+<button id="go" data-i="b">Send my location</button>
+<a id="send" class="btn" data-i="s">Send to Dawzs DZ Towing</a>
+<div id="msg"></div>
+<a class="btn call" href="tel:+12392865090" data-i="c">Call (239) 286-5090</a>
+<p class="small">Dawzs DZ Towing &middot; Lehigh Acres, FL</p>
+</main>
+<script>
+var es=(navigator.language||"").toLowerCase().indexOf("es")===0;
+var T={t:"Envíenos su ubicación",d:"Toque el botón. Su teléfono le pedirá permiso. Después solo presione enviar.",b:"Enviar mi ubicación",s:"Enviar a Dawzs DZ Towing",c:"Llamar (239) 286-5090"};
+if(es){document.documentElement.lang="es";document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=T[e.dataset.i]});}
+var M=document.getElementById("msg"),S=document.getElementById("send"),G=document.getElementById("go");
+G.onclick=function(){
+if(!navigator.geolocation){M.textContent=es?"Su teléfono no permite compartir ubicación. Por favor llámenos.":"Your phone can't share location. Please call us.";return;}
+M.textContent=es?"Buscando su ubicación...":"Finding your location...";
+navigator.geolocation.getCurrentPosition(function(p){
+var la=p.coords.latitude.toFixed(6),lo=p.coords.longitude.toFixed(6),ac=Math.round(p.coords.accuracy);
+var body=(es?"Mi ubicación: ":"My location: ")+"https://maps.google.com/?q="+la+","+lo+" (±"+ac+"m)";
+S.href="sms:+12392865090?&body="+encodeURIComponent(body);
+S.style.display="block";G.style.display="none";
+M.textContent=es?"¡Listo! Ahora toque el botón verde y presione enviar.":"Got it! Now tap the green button and press send.";
+location.href=S.href;
+},function(e){
+M.textContent=e.code===1?(es?"Permiso negado. Active la ubicación en su teléfono e intente de nuevo, o llámenos.":"Permission denied. Turn on location and try again, or call us."):(es?"No se pudo obtener la ubicación. Intente de nuevo o llámenos.":"Couldn't get your location. Try again or call us.");
+},{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+};
+</script>
+</body>
+</html>
