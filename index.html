@@ -254,5 +254,25 @@ b.addEventListener("click",function(){save(b.dataset.set);apply(b.dataset.set)})
 });
 })();
 </script>
+<style>
+@media (prefers-reduced-motion:no-preference){
+.btn.primary{animation:dzp 2.4s ease-in-out infinite}
+.cta .btn{animation:dzq 2.4s ease-in-out infinite}
+@keyframes dzq{0%,100%{box-shadow:0 0 0 0 rgba(0,0,0,.45)}50%{box-shadow:0 0 0 12px rgba(0,0,0,0)}}
+@keyframes dzp{0%,100%{box-shadow:0 0 0 0 rgba(245,180,0,.6)}50%{box-shadow:0 0 0 12px rgba(245,180,0,0)}}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.dz-in{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.dz-in.dz-on{opacity:1;transform:none}
+}
+</style>
+<script>
+(function(){if(!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var L=[];document.querySelectorAll(".card,.gallery img,h2").forEach(function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add("dz-in");L.push(el)}});
+var t=0;function chk(){t=0;L=L.filter(function(el){if(el.getBoundingClientRect().top<innerHeight*.92){el.classList.add("dz-on");return false}return true});if(!L.length)removeEventListener("scroll",on)}
+function on(){if(!t)t=requestAnimationFrame(chk)}
+addEventListener("scroll",on,{passive:true});
+})();
+</script>
 </body>
 </html>
